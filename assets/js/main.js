@@ -99,3 +99,31 @@ function drive(now){
  requestAnimationFrame(drive);
 }
 requestAnimationFrame(drive);
+
+const launchDialog=document.querySelector('#launch-dialog');
+const launchVideo=launchDialog.querySelector('video');
+document.querySelector('#launch-open').addEventListener('click',()=>{launchDialog.showModal();launchVideo.play()});
+launchDialog.querySelector('.launch-close').addEventListener('click',()=>launchDialog.close());
+launchDialog.addEventListener('click',e=>{if(e.target===launchDialog)launchDialog.close()});
+launchDialog.addEventListener('close',()=>launchVideo.pause());
+const form=document.querySelector('#contact-form');
+const status=form.querySelector('#form-status');
+form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const d=new FormData(form);
+  const endpoint=form.dataset.endpoint;
+  if(!endpoint){
+    const body=`${d.get('message')}\n\n${d.get('name')}\n${d.get('email')}`;
+    location.href=`mailto:${form.dataset.email}?subject=${encodeURIComponent('Message from '+d.get('name'))}&body=${encodeURIComponent(body)}`;
+    return;
+  }
+  const btn=form.querySelector('button');
+  btn.disabled=true;status.textContent='Sending...';
+  try{
+    const r=await fetch(endpoint,{method:'POST',body:d,headers:{Accept:'application/json'}});
+    if(!r.ok)throw new Error();
+    form.reset();status.textContent="Thanks, I'll get back to you soon.";
+  }catch{
+    status.textContent='Something went wrong. Please try again.';
+  }finally{btn.disabled=false}
+});

@@ -104,3 +104,48 @@ main{margin:0 12px;border:1px solid #0000000a;border-radius:28px;box-shadow:0 1p
 .cp .flag{fill:#c9c8d4;transform-box:fill-box;transform-origin:left center;transition:fill .3s}.road-board:not(.live) .cp .flag,.cp.reached .flag{fill:var(--c)}
 .cp.reached .flag{animation:flagpop .5s cubic-bezier(.2,.9,.3,1.4)}@keyframes flagpop{from{transform:scale(.2)}}
 .road-board.live .stop .tag{opacity:.45;filter:grayscale(.7);transition:opacity .4s,filter .4s}.road-board.live .stop.reached .tag{opacity:1;filter:none;animation:tagpop .5s ease}@keyframes tagpop{50%{transform:translateX(-50%) scale(1.06)}}
+.launch-btn{align-self:center;margin-top:14px;padding:9px 16px;border:0;border-radius:999px;background:#2a52e8;color:#fff;font:inherit;font-size:14px;cursor:pointer}
+.launch-btn:hover{background:#1d3fc4}
+.launch-dialog{width:min(960px,92vw);padding:0;border:0;border-radius:16px;background:#0b0b2a;overflow:visible}
+.launch-dialog::backdrop{background:#0b0b2acc}
+.launch-dialog video{display:block;width:100%;aspect-ratio:16/9;border-radius:16px}
+.launch-close{position:absolute;top:-14px;right:-14px;width:32px;height:32px;border:0;border-radius:50%;background:#fff;color:#202027;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 2px 8px #0005}
+.mascot{width:1em;height:1em;vertical-align:-.12em;margin-right:.3em;overflow:visible;animation:mascot-float 4.5s ease-in-out infinite}
+.mascot>path{transform-box:fill-box;transform-origin:50% 100%;animation:mascot-breathe 4.5s ease-in-out infinite}
+.mascot .eyes{transform-box:fill-box;transform-origin:50% 50%;animation:mascot-blink 5s infinite}
+.project-intro h2:hover .mascot .eyes{animation:mascot-squint .6s ease-in-out}
+@keyframes mascot-float{50%{transform:translateY(-12%) rotate(-3deg)}}
+@keyframes mascot-breathe{50%{transform:scale(1.04,.96)}}
+@keyframes mascot-blink{0%,90%,100%{transform:scaleY(1)}94%{transform:scaleY(.1)}}
+@keyframes mascot-squint{50%{transform:translateY(8%) scaleY(.6)}}
+@media (prefers-reduced-motion:reduce){.mascot,.mascot>path,.mascot .eyes{animation:none}}
+
+.brand{gap:10px;font-size:16px;font-weight:600;letter-spacing:-.01em}
+.brand span{width:34px;height:34px;border-radius:10px;padding:0;background:linear-gradient(135deg,#4ea9f7,#2a52e8 45%,#8253fa);color:#fff;font:700 14px/1 HeroSans,Arial,sans-serif;letter-spacing:.02em}
+.contact-form{display:flex;flex-direction:column;gap:16px;width:min(100%,560px);margin:0 auto;position:relative;padding:clamp(18px,2.4vw,28px);border-radius:22px}
+.contact-form label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500;color:#25252a}
+.contact-form input,.contact-form select,.contact-form textarea{font:inherit;font-weight:400;padding:11px 12px;border:1px solid #d6d6d2;border-radius:10px;background:#fff;color:#1c1c1c;resize:vertical}
+.contact-form input:focus-visible,.contact-form select:focus-visible,.contact-form textarea:focus-visible{outline:2px solid #6366f1;outline-offset:1px;border-color:#6366f1}
+.contact-form .btn{align-self:flex-start;border:0;padding:11px 20px;border-radius:10px;background:#1c1c1c;color:#fff;font:500 15px HeroSans,Arial,sans-serif;cursor:pointer}
+.contact-form .btn:hover{background:#38383a}
+.form-note{margin:-6px 0 0;font-size:13px;color:#6b6b75}
+.contact-section{background:#faf9f6;padding:clamp(48px,6vw,92px) clamp(16px,3.6vw,68px);scroll-margin-top:12px}
+.contact-section .project-intro{margin-bottom:28px}
+.socials{display:flex;justify-content:center;gap:14px;list-style:none;margin:36px 0 0;padding:0}
+.socials a{display:grid;place-items:center;width:46px;height:46px;border:1px solid #dfdeda;border-radius:14px;background:#fff;color:#25252a;transition:transform .2s,color .2s,box-shadow .2s}
+.socials a:hover{transform:translateY(-3px);color:#2a52e8;box-shadow:0 10px 24px #27213118}
+.socials a:focus-visible{outline:2px solid #6366f1;outline-offset:3px}
+.socials svg{width:22px;height:22px}
+@media(prefers-reduced-motion:reduce){.socials a{transition:none}}
+.contact-section{background:radial-gradient(60% 50% at 12% 0,#4ea9f722,transparent),radial-gradient(50% 45% at 92% 10%,#d17ff526,transparent),#faf9f6}
+.contact-board{position:relative;max-width:860px;margin:0 auto;padding:clamp(24px,3vw,44px) clamp(16px,4vw,56px);border:1px solid #dfdeda;border-radius:22px;background:radial-gradient(60% 55% at 0 100%,#4ea9f733,transparent),radial-gradient(55% 50% at 100% 0,#d17ff533,transparent),radial-gradient(#dedcd9 1px,transparent 1.2px) 0 0/22px 22px,#f4f4f2}
+.contact-form{box-shadow:0 14px 40px #3a52ee1c}
+.contact-form .btn{align-self:stretch;text-align:center;border-radius:12px;padding:13px 20px;background:linear-gradient(135deg,#2a52e8,#8253fa 70%,#c46df5);box-shadow:0 8px 20px #6366f14d;transition:transform .2s,box-shadow .2s}
+.contact-form .btn:hover{background:linear-gradient(135deg,#2a52e8,#8253fa 70%,#c46df5);transform:translateY(-2px);box-shadow:0 12px 26px #6366f166}
+.contact-form input:focus,.contact-form select:focus,.contact-form textarea:focus{box-shadow:0 0 0 4px #6366f11f}
+.socials a{color:#4a4a58}
+.socials li:nth-child(1) a:hover{color:#1c1c1c}
+.socials li:nth-child(2) a:hover{color:#0a66c2}
+.socials li:nth-child(3) a:hover{color:#8253fa}
+@media(prefers-reduced-motion:reduce){.contact-form .btn{transition:none}}
+.chip b{display:inline-flex;align-items:center;line-height:0}
