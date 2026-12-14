@@ -129,7 +129,7 @@ main{margin:0 12px;border:1px solid #0000000a;border-radius:28px;box-shadow:0 1p
 .contact-form .btn{align-self:flex-start;border:0;padding:11px 20px;border-radius:10px;background:#1c1c1c;color:#fff;font:500 15px HeroSans,Arial,sans-serif;cursor:pointer}
 .contact-form .btn:hover{background:#38383a}
 .form-note{margin:-6px 0 0;font-size:13px;color:#6b6b75}
-.contact-section{background:#faf9f6;padding:clamp(48px,6vw,92px) clamp(16px,3.6vw,68px);scroll-margin-top:12px}
+.contact-section{background:#faf9f6;padding:clamp(48px,6vw,92px) clamp(16px,3.6vw,68px);scroll-margin-top:calc(16px - clamp(48px,6vw,92px))}
 .contact-section .project-intro{margin-bottom:28px}
 .socials{display:flex;justify-content:center;gap:14px;list-style:none;margin:36px 0 0;padding:0}
 .socials a{display:grid;place-items:center;width:46px;height:46px;border:1px solid #dfdeda;border-radius:14px;background:#fff;color:#25252a;transition:transform .2s,color .2s,box-shadow .2s}
