@@ -197,7 +197,7 @@ main{gap:0;padding:0 14px 28px}main:before{display:none}
 .track .project-board{flex:1;min-height:0;width:100%;max-width:1240px}.track .project-board .frame{min-height:0}
 .app .frame:first-child{padding:12px}.app .shot{position:relative;flex:1;min-height:0}.app .shot img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:left top}
 @media(min-width:1001px){
-.track{height:clamp(620px,100svh - 62px,820px)}.app-board{grid-template-columns:minmax(0,2.45fr) minmax(0,1fr)}
+.track{height:clamp(600px,min(100svh - 62px,178px + 43.4vw),753px)}.app-board{grid-template-columns:minmax(0,2.45fr) minmax(0,1fr)}
 .track .project-board{padding:24px}
 }
 @media(max-width:1000px){
@@ -229,3 +229,7 @@ main{gap:0;padding:0 14px 28px}main:before{display:none}
 @media(max-width:386px){.navbar .brand{font-size:18px}}
 @media(max-width:374px){.navbar .brand{font-size:0;gap:0}}
 .navbar .links,.navbar .menu div{font:400 19px/1.2 "Apris Regular",Baskerville,"Times New Roman",serif;letter-spacing:-.02em}
+.navbar .actions a{font:400 19px/1.2 "Apris Regular",Baskerville,"Times New Roman",serif;letter-spacing:-.02em}
+@media(max-width:600px){.navbar .actions a{font-size:17px;padding:9px 12px}}
+.projects,.exp{display:flex;flex-direction:column;justify-content:center;min-height:100svh}.exp{padding-block:32px;scroll-margin-top:0}.exp .road-board{width:100%}
+@media(max-width:800px){section.projects,section.exp{padding-top:84px;scroll-margin-top:0}}
