@@ -233,3 +233,9 @@ main{gap:0;padding:0 14px 28px}main:before{display:none}
 @media(max-width:600px){.navbar .actions a{font-size:17px;padding:9px 12px}}
 .projects,.exp{display:flex;flex-direction:column;justify-content:center;min-height:100svh}.exp{padding-block:32px;scroll-margin-top:0}.exp .road-board{width:100%}
 @media(max-width:800px){section.projects,section.exp{padding-top:84px;scroll-margin-top:0}}
+@media(max-width:1000px){
+.road{aspect-ratio:360/620}.stop{left:32.5%}.stop.down .tag,.stop.up .tag{top:0;transform:none}.stop.l .tag,.stop.r .tag{left:0;right:auto}.stop .tag{max-width:216px;padding:9px 13px}
+.road-board.live .stop.reached .tag{animation-name:tagpop-v}@keyframes tagpop-v{50%{transform:scale(1.04)}}
+.exp .project-intro{margin-bottom:20px}
+}
+@media(max-width:374px){.exp .road-board{padding-bottom:30px}.stop .tag{padding:7px 10px;max-width:176px}.tag strong{font-size:13px}}

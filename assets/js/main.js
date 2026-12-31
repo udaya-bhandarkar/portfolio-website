@@ -96,21 +96,36 @@ new IntersectionObserver(([entry])=>{
  roadBoard.classList.toggle('in-view',entry.isIntersecting);
 },{threshold:0.3}).observe(document.querySelector('.road'));
 
-const scene=roadBoard.querySelector('.scene'),carPath=scene.querySelector('#car-path'),car=scene.querySelector('.car'),cps=[...scene.querySelectorAll('.cp')],roadStops=[...roadBoard.querySelectorAll('.stop')],still=matchMedia('(prefers-reduced-motion:reduce)');
-let marks,roadLen,t0,prev=0,live=false;
+const roadStops=[...roadBoard.querySelectorAll('.stop')];
+// One drawing for wide screens, one for phones; only the visible one has a moving car.
+const roads=[...roadBoard.querySelectorAll('.scene,.vroad')].map(svg=>({svg,path:svg.querySelector('.car-path'),car:svg.querySelector('.car'),flags:[...svg.querySelectorAll('.cp')]}));
+let current,t0;
+function park(){
+ roadBoard.classList.remove('live');
+ current.car.setAttribute('opacity',0);
+ [...current.flags,...roadStops].forEach(item=>item.classList.remove('reached'));
+ current=null;
+}
 function drive(now){
- const show=scene.getClientRects().length&&roadBoard.classList.contains('in-view')&&!still.matches;
- if(show){
-  if(!marks){roadLen=carPath.getTotalLength();marks=cps.map(c=>{let best=0,bd=1e9;for(let l=0;l<=roadLen;l+=2){const q=carPath.getPointAtLength(l),d=Math.hypot(q.x-c.dataset.x,q.y-c.dataset.y);if(d<bd){bd=d;best=l}}return best/roadLen})}
-  if(!live){live=true;t0=now;prev=0;roadBoard.classList.add('live')}
-  const p=((now-t0)%16000)/16000,l=p*roadLen,a=carPath.getPointAtLength(l),b=carPath.getPointAtLength(l+1);
-  car.setAttribute('transform','translate('+a.x+' '+a.y+') rotate('+Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI+')');
-  car.setAttribute('opacity',1);
-  cps.forEach((c,i)=>{const on=p>=marks[i];c.classList.toggle('reached',on);roadStops[i].classList.toggle('reached',on)});
-  prev=p;
- }else if(live){
-  live=false;roadBoard.classList.remove('live');car.setAttribute('opacity',0);
-  cps.forEach((c,i)=>{c.classList.remove('reached');roadStops[i].classList.remove('reached')});
+ const road=roadBoard.classList.contains('in-view')&&!reduced.matches&&roads.find(({svg})=>svg.getClientRects().length);
+ if(current&&current!==road)park();
+ if(road){
+  if(!road.marks){
+   road.length=road.path.getTotalLength();
+   road.marks=road.flags.map(flag=>{
+    let best=0,nearest=Infinity;
+    for(let l=0;l<=road.length;l+=2){
+     const q=road.path.getPointAtLength(l),d=Math.hypot(q.x-flag.dataset.x,q.y-flag.dataset.y);
+     if(d<nearest){nearest=d;best=l}
+    }
+    return best/road.length;
+   });
+  }
+  if(!current){current=road;t0=now;roadBoard.classList.add('live')}
+  const p=((now-t0)%16000)/16000,a=road.path.getPointAtLength(p*road.length),b=road.path.getPointAtLength(p*road.length+1);
+  road.car.setAttribute('transform','translate('+a.x+' '+a.y+') rotate('+Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI+')');
+  road.car.setAttribute('opacity',1);
+  road.flags.forEach((flag,i)=>{const on=p>=road.marks[i];flag.classList.toggle('reached',on);roadStops[i].classList.toggle('reached',on)});
  }
  requestAnimationFrame(drive);
 }
