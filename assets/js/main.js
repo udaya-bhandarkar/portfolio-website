@@ -124,10 +124,6 @@ let touching=false,moving=false,goal=1,frame,settling;
 function turn(forward){
  if(forward)track.append(slides[0]);else track.prepend(slides[slides.length-1]);
 }
-function fit(){
- const near=Math.min(slides.length-1,Math.max(0,Math.round(track.scrollLeft/width())));
- track.style.height=slides[near].offsetHeight+'px';
-}
 function settle(){
  clearTimeout(settling);
  if(touching||moving)return;
@@ -138,7 +134,6 @@ function settle(){
  track.style.scrollSnapType='';
  goal=1;
  [...slides].forEach((slide,i)=>{slide.inert=i!==1});
- fit();
 }
 function slide(step){
  cancelAnimationFrame(frame);
@@ -161,18 +156,17 @@ function slide(step){
 }
 document.querySelector('.slide-btn.next').addEventListener('click',()=>slide(1));
 document.querySelector('.slide-btn.prev').addEventListener('click',()=>slide(-1));
-track.addEventListener('scroll',()=>{fit();clearTimeout(settling);settling=setTimeout(settle,140)},{passive:true});
+track.addEventListener('scroll',()=>{clearTimeout(settling);settling=setTimeout(settle,140)},{passive:true});
 track.addEventListener('touchstart',()=>{touching=true},{passive:true});
 ['touchend','touchcancel'].forEach(type=>track.addEventListener(type,()=>{touching=false;clearTimeout(settling);settling=setTimeout(settle,140)},{passive:true}));
 turn(false);
 track.scrollLeft=width();
 settle();
-let lastWidth=width();
-const sizes=new ResizeObserver(()=>{
- if(width()!==lastWidth){lastWidth=width();track.scrollLeft=lastWidth}
- fit();
-});
-[track,...slides].forEach(element=>sizes.observe(element));
+new ResizeObserver(()=>{
+ if(!moving)track.scrollLeft=width();
+ const board=slides[1].querySelector('.project-board').getBoundingClientRect();
+ track.parentElement.style.setProperty('--middle',board.top+board.height/2-track.getBoundingClientRect().top+'px');
+}).observe(track);
 
 const menu=document.querySelector('.menu');
 document.addEventListener('click',e=>{if(!e.target.closest('.menu summary'))menu.open=false});

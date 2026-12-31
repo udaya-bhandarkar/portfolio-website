@@ -26,9 +26,10 @@
 <div class="trendhead"><h3>Daily orders</h3><small>Peak · <b id="peak"></b></small></div><svg class="trend" preserveAspectRatio="none" viewBox="0 0 240 72" role="img"><path class="area"/><path class="trace" pathLength="1"/></svg><div class="ticks"></div></div></section>
 </main>
 <section class="projects" id="projects" aria-label="Projects">
-<div class="slide-bar"><button type="button" class="slide-btn prev" aria-label="Previous project" aria-controls="project-track"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-<span class="chip"><b aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></b> Projects</span>
-<button type="button" class="slide-btn next" aria-label="Next project" aria-controls="project-track"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+<div class="slide-bar"><span class="chip"><b aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></b> Projects</span></div>
+<div class="slides">
+<button type="button" class="slide-btn prev" aria-label="Previous project" aria-controls="project-track"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+<button type="button" class="slide-btn next" aria-label="Next project" aria-controls="project-track"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
 <div class="track" id="project-track">
 <section class="project" id="attio-recall" aria-labelledby="project-title">
   <header class="project-intro">
@@ -65,7 +66,6 @@
   <div class="project-board app-board">
     <section class="frame">
       <a class="shot" href="https://headroom-budget.vercel.app"><img src="assets/img/apps/headroom.png" width="1800" height="1075" loading="lazy" alt="Headroom: £857.74 left to spend, with a chart of each day’s spending"></a>
-      <div class="app-links"><a class="launch-btn" href="https://headroom-budget.vercel.app">Open Headroom</a><a href="https://github.com/udaya-bhandarkar/headroom">Code on GitHub</a></div>
     </section>
     <section class="frame">
       <h3 class="chip"><img src="assets/img/logos/claude.svg" width="16" height="16" alt=""> Ask Claude</h3>
@@ -75,6 +75,7 @@
         <div class="answer correct"><b aria-hidden="true">✓</b><div>Thursday 18 March<strong>£9.98</strong></div></div>
       </div>
       <p>Claude reads the budget through a connector that runs the app’s own code, so its answers match the screen.</p>
+      <div class="app-links"><a class="launch-btn" href="https://headroom-budget.vercel.app">Open Headroom</a><a href="https://github.com/udaya-bhandarkar/headroom">Code on GitHub</a></div>
     </section>
   </div>
   <p class="evidence">Names and amounts are made up.</p>
@@ -87,7 +88,6 @@
   <div class="project-board app-board">
     <section class="frame">
       <a class="shot" href="https://legroom-planner.vercel.app"><img src="assets/img/apps/legroom.png" width="1800" height="1075" loading="lazy" alt="Legroom: a list of things to do beside the hours of the day"></a>
-      <div class="app-links"><a class="launch-btn" href="https://legroom-planner.vercel.app">Open Legroom</a><a href="https://github.com/udaya-bhandarkar/legroom">Code on GitHub</a></div>
     </section>
     <section class="frame">
       <h3 class="chip"><img src="assets/img/logos/claude.svg" width="16" height="16" alt=""> Ask Claude</h3>
@@ -97,10 +97,12 @@
         <div class="answer correct"><b aria-hidden="true">✓</b><div>From Wednesday<strong>Book the dentist</strong></div></div>
       </div>
       <p>Claude can read and change the diary through the same connector as Headroom.</p>
+      <div class="app-links"><a class="launch-btn" href="https://legroom-planner.vercel.app">Open Legroom</a><a href="https://github.com/udaya-bhandarkar/legroom">Code on GitHub</a></div>
     </section>
   </div>
   <p class="evidence">Names and amounts are made up.</p>
 </section>
+</div>
 </div>
 </section>
 <section class="project exp" id="experience" aria-labelledby="exp-title">
