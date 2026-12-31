@@ -53,6 +53,36 @@
     </section>
   </div>
 </section>
+<section class="project apps" id="apps" aria-labelledby="apps-title">
+  <header class="project-intro">
+    <h2 id="apps-title">Headroom and Legroom</h2>
+    <p>A budget and a planner I built for myself, and one connector that lets Claude use both.</p>
+  </header>
+  <div class="project-board apps-board">
+    <section class="frame app">
+      <h3 class="chip"><img src="assets/img/apps/headroom.svg" width="20" height="20" alt=""> Headroom</h3>
+      <a class="shot" href="https://headroom-budget.vercel.app"><img src="assets/img/apps/headroom.png" width="1300" height="776" loading="lazy" alt="Headroom: £857.74 left to spend, with a chart of each day’s spending"></a>
+      <p>Shows one number: what is left to spend this month.</p>
+      <div class="app-links"><a class="launch-btn" href="https://headroom-budget.vercel.app">Open Headroom</a><a href="https://github.com/udaya-bhandarkar/headroom">Code on GitHub</a></div>
+    </section>
+    <section class="frame app">
+      <h3 class="chip"><img src="assets/img/apps/legroom.svg" width="20" height="20" alt=""> Legroom</h3>
+      <a class="shot" href="https://legroom-planner.vercel.app"><img src="assets/img/apps/legroom.png" width="1300" height="776" loading="lazy" alt="Legroom: a list of things to do beside the hours of the day"></a>
+      <p>A paper diary on screen. Drag a to-do to the hours to give it a time.</p>
+      <div class="app-links"><a class="launch-btn" href="https://legroom-planner.vercel.app">Open Legroom</a><a href="https://github.com/udaya-bhandarkar/legroom">Code on GitHub</a></div>
+    </section>
+    <section class="frame">
+      <h3 class="chip"><img src="assets/img/logos/claude.svg" width="16" height="16" alt=""> Ask Claude</h3>
+      <div class="card chat"><p class="question">How much is left this month?</p>
+        <div class="answer correct"><b aria-hidden="true">✓</b><div>From Headroom<strong>£857.74</strong></div></div>
+        <p class="question">Move my long run to Sunday</p>
+        <div class="answer correct"><b aria-hidden="true">✓</b><div>In Legroom<strong>Sunday 21 March, 9:00</strong></div></div>
+      </div>
+      <p>The connector runs the apps’ own code, so its answers match the screen.</p>
+    </section>
+  </div>
+  <p class="evidence">Names and amounts are made up.</p>
+</section>
 <section class="project exp" id="experience" aria-labelledby="exp-title">
   <header class="project-intro">
     <span class="chip"><b aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></b> Experience</span>
