@@ -43,6 +43,8 @@ document.addEventListener('visibilitychange',syncTyping);
 const board=document.querySelector('main');
 const model=document.querySelector('.model .card');
 const cards=[...document.querySelectorAll('.source .card,.result .card')];
+const tools=document.querySelector('.tools');
+const stacked=matchMedia('(max-width:800px)');
 const group=document.querySelector('.wires g');
 const line=group.querySelector('#input');
 const pulse=group.querySelector('.gleam');
@@ -57,6 +59,20 @@ function connect(){
  const center=model.getBoundingClientRect();
  links.forEach(({card,line,pulse})=>{
   const target=card.getBoundingClientRect();
+  line.style.display=pulse.style.display=target.width?'':'none';
+  if(!target.width)return;
+  if(stacked.matches){
+   const above=target.top<center.top;
+   const middle=center.left+center.width/2-origin.left;
+   const x1=above?target.left+target.width/2-origin.left:middle;
+   const y1=(above?target.bottom:center.bottom)+9-origin.top;
+   const y2=(above?tools.getBoundingClientRect().top:card.parentElement.getBoundingClientRect().top)-9-origin.top;
+   const half=(y1+y2)/2;
+   const curve='M'+x1+' '+y1+' C'+x1+' '+half+' '+middle+' '+half+' '+middle+' '+y2;
+   line.setAttribute('d',curve);
+   pulse.querySelector('animateMotion').setAttribute('path',curve);
+   return;
+  }
   const left=target.left<center.left;
   const x=(left?center.left-6:center.right+6)-origin.left;
   const y=center.top+center.height/2-origin.top;
@@ -99,6 +115,67 @@ function drive(now){
  requestAnimationFrame(drive);
 }
 requestAnimationFrame(drive);
+
+// The current project always sits in the middle, so there is one to scroll to on both sides.
+const track=document.querySelector('.track');
+const slides=track.children;
+const width=()=>track.clientWidth;
+let touching=false,moving=false,goal=1,frame,settling;
+function turn(forward){
+ if(forward)track.append(slides[0]);else track.prepend(slides[slides.length-1]);
+}
+function fit(){
+ const near=Math.min(slides.length-1,Math.max(0,Math.round(track.scrollLeft/width())));
+ track.style.height=slides[near].offsetHeight+'px';
+}
+function settle(){
+ clearTimeout(settling);
+ if(touching||moving)return;
+ const at=Math.round(track.scrollLeft/width());
+ track.style.scrollSnapType='none';
+ if(at!==1)turn(at>1);
+ track.scrollLeft=width();
+ track.style.scrollSnapType='';
+ goal=1;
+ [...slides].forEach((slide,i)=>{slide.inert=i!==1});
+ fit();
+}
+function slide(step){
+ cancelAnimationFrame(frame);
+ track.style.scrollSnapType='none';
+ moving=true;
+ let from=track.scrollLeft;
+ goal+=step;
+ if(goal<0||goal>2){ // pressed again before the last move finished
+  turn(step>0);
+  from-=step*width();
+  goal-=step;
+ }
+ const to=goal*width(),began=performance.now(),time=reduced.matches?1:650;
+ (function step(now){
+  const t=Math.min(1,Math.max(0,(now-began)/time));
+  track.scrollLeft=from+(to-from)*(1-(1-t)**3);
+  if(t<1)frame=requestAnimationFrame(step);
+  else{moving=false;settle()}
+ })(began);
+}
+document.querySelector('.slide-btn.next').addEventListener('click',()=>slide(1));
+document.querySelector('.slide-btn.prev').addEventListener('click',()=>slide(-1));
+track.addEventListener('scroll',()=>{fit();clearTimeout(settling);settling=setTimeout(settle,140)},{passive:true});
+track.addEventListener('touchstart',()=>{touching=true},{passive:true});
+['touchend','touchcancel'].forEach(type=>track.addEventListener(type,()=>{touching=false;clearTimeout(settling);settling=setTimeout(settle,140)},{passive:true}));
+turn(false);
+track.scrollLeft=width();
+settle();
+let lastWidth=width();
+const sizes=new ResizeObserver(()=>{
+ if(width()!==lastWidth){lastWidth=width();track.scrollLeft=lastWidth}
+ fit();
+});
+[track,...slides].forEach(element=>sizes.observe(element));
+
+const menu=document.querySelector('.menu');
+document.addEventListener('click',e=>{if(!e.target.closest('.menu summary'))menu.open=false});
 
 const launchDialog=document.querySelector('#launch-dialog');
 const launchVideo=launchDialog.querySelector('video');
